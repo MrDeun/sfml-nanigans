@@ -5,13 +5,23 @@
 
 void World::initWorld() {
   auto local_width = world_width / 40;
-  rockets.resize(1000);
+  rockets.resize(200);
   std::for_each(std::execution::par, rockets.begin(), rockets.end(),
                 [&local_width](Rocket &r) {
                   r.position = {
                       0, static_cast<float>(std::rand() % 40 * local_width)};
-                  r.velocity = {5.0f + std::rand() % 100 / 100.f, 0};
+                  r.velocity = {5.0f + std::rand() % 100 / 50.f, 0};
                 });
+}
+
+void World::spawnNewRocket() {
+  auto local_width = world_width / 40;
+  rockets.push_back([&local_width]() -> Rocket {
+    Rocket r;
+    r.position = {0, static_cast<float>(std::rand() % 40 * local_width)};
+    r.velocity = {5.0f + std::rand() % 100 / 50.f, 0};
+    return r;
+  }());
 }
 
 void World::updateWorld() {

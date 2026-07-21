@@ -1,5 +1,6 @@
 add_rules("mode.debug", "mode.release")
 add_languages("c++23")
+set_warnings("all", "error")
 add_requires("sfml 3.0.1")
 target("sfml-nanigans")
     add_packages("sfml")

@@ -15,8 +15,8 @@ struct World {
 
   sf::RenderWindow &window;
 
-  const std::uint32_t world_width = 1920;
-  const std::uint32_t world_height = 1080;
+  static constexpr std::uint32_t world_width = 1920;
+  static constexpr std::uint32_t world_height = 1080;
 
   sf::RectangleShape rocket_shape = sf::RectangleShape({40, 40});
   sf::CircleShape smoke_shape = sf::CircleShape(80.0f);
@@ -25,11 +25,11 @@ struct World {
 
   World(sf::RenderWindow &_window) : window(_window) {
     rocket_shape.setFillColor(sf::Color::White);
-    smoke_shape.setFillColor({70, 70, 70, 1});
+    smoke_shape.setFillColor({70, 70, 70, 20});
   };
 
   void initWorld();
   void updateWorld();
-
+  void spawnNewRocket();
   void renderWorld();
 };
